@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Book.Shop.Application/Book.Shop.Application.csproj" />
+    <Project Path="src/Book.Shop.Common/Book.Shop.Common.csproj" />
+    <Project Path="src/Book.Shop.Domain/Book.Shop.Domain.csproj" />
+    <Project Path="src/Book.Shop.Persistence/Book.Shop.Persistence.csproj" />
+    <Project Path="src/Book.Shop.Web/Book.Shop.Web.csproj" />
+  </Folder>
+</Solution>

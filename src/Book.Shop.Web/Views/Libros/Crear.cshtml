@@ -1,0 +1,72 @@
+﻿@using Book.Shop.Web.Controllers
+@model Libros
+
+<div class="container py-5">
+
+    <div class="col-lg-6 mx-auto">
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-body p-5">
+
+                <h2 class="fw-bold mb-4">
+                    Crear libro
+                </h2>
+
+                <form asp-action="Crear" method="post">
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Nombre
+                        </label>
+
+                        <input asp-for="Nombre" class="form-control form-control-lg rounded-3" />
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea asp-for="Descripcion" class="form-control rounded-3"></textarea>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Imagen URL
+                        </label>
+
+                        <input asp-for="ImagenUrl" class="form-control rounded-3" />
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit" class="btn btn-dark rounded-pill px-4">
+
+                            Guardar
+
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-light rounded-pill px-4">
+
+                            Cancelar
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

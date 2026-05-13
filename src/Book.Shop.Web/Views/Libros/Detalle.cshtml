@@ -1,0 +1,44 @@
+﻿@using Book.Shop.Web.Controllers
+@model Libros
+
+<div class="container py-5">
+
+    <div class="row g-5 align-items-center">
+
+        <div class="col-lg-6">
+
+            <img src="@Model.ImagenUrl" class="img-fluid rounded-4 shadow">
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h1 class="fw-bold mb-4">
+                @Model.Nombre
+            </h1>
+
+            <p class="lead text-secondary">
+                @Model.Descripcion
+            </p>
+
+            <div class="mt-4 d-flex gap-2">
+
+                <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-dark rounded-pill px-4">
+
+                    Editar
+
+                </a>
+
+                <a asp-action="Index" class="btn btn-light rounded-pill px-4">
+
+                    Volver
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

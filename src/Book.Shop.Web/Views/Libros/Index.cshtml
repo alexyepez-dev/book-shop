@@ -1,0 +1,95 @@
+﻿@using Book.Shop.Web.Controllers
+@model List<Libros>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h1 class="fw-bold mb-1">
+                📚 Librería
+            </h1>
+
+            <p class="text-secondary mb-0">
+                Explora nuestra colección de libros.
+            </p>
+        </div>
+
+        <a asp-controller="Libros" asp-action="Crear" class="btn btn-dark rounded-pill px-4 shadow-sm">
+
+            + Nuevo libro
+
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var libro in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden card-hover">
+
+                    <img src="@libro.ImagenUrl" class="card-img-top" style="height: 240px; object-fit: cover;"
+                         alt="@libro.Nombre">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h4 class="fw-bold">
+                            @libro.Nombre
+                        </h4>
+
+                        <p class="text-secondary flex-grow-1">
+                            @libro.Descripcion
+                        </p>
+
+                        <div class="d-flex gap-2">
+
+                            <a asp-action="Detalle" asp-route-id="@libro.Id" class="btn btn-dark flex-fill rounded-pill">
+
+                                Ver
+
+                            </a>
+
+                            <a asp-action="Editar" asp-route-id="@libro.Id" class="btn btn-outline-warning rounded-pill">
+
+                                ✏️
+
+                            </a>
+
+                            <form asp-action="Eliminar" method="post">
+
+                                <input type="hidden" name="Id" value="@libro.Id" />
+
+                                <button type="submit" class="btn btn-outline-danger rounded-pill">
+
+                                    🗑️
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<style>
+    .card-hover {
+        transition: all .25s ease;
+    }
+
+    .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .12) !important;
+    }
+</style>
